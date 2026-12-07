@@ -1,0 +1,50 @@
+/* Individual raster art keeps its original alpha. No full bitmap spins or new WebGL scenes. */
+.art-motion{position:relative;isolation:isolate;overflow:hidden;overflow:clip;contain:paint}
+.art-motion>.art-glow,.art-motion .art-tilt,.art-motion .art-drift,.art-motion .art-graphic,.art-motion .art-highlight{position:absolute;display:block;inset:0;pointer-events:none}
+.art-motion .art-tilt{inset:5%;transform-origin:50% 55%;transition:transform 280ms cubic-bezier(.23,1,.32,1)}
+.art-motion .art-drift{transform-origin:50% 58%;animation-duration:6.4s;animation-timing-function:ease-in-out;animation-iteration-count:infinite;animation-play-state:paused}
+.art-motion .art-graphic{background-repeat:no-repeat}
+.art-motion>.art-glow{inset:16%;background:radial-gradient(ellipse,#3689ff38,transparent 68%);opacity:.22;transition:opacity 280ms ease}
+html[data-theme=light] .art-motion>.art-glow{background:radial-gradient(ellipse,#2674e527,transparent 70%);opacity:.12}
+.art-motion.is-engaged>.art-glow,.art-motion.is-pressed>.art-glow{opacity:.65}
+.art-motion .art-highlight{mask-repeat:no-repeat;-webkit-mask-repeat:no-repeat;opacity:.14;animation:art-light-breathe 6.8s ease-in-out infinite paused}
+.art-motion .art-shimmer{position:absolute;display:block;inset:0;background:linear-gradient(112deg,transparent 30%,#a9dfff80 48%,transparent 65%);transform:translateX(-55%);animation:art-reflection 7.6s ease-in-out infinite paused}
+html[data-theme=light] .art-motion .art-highlight{opacity:.09}
+.art-motion.art-0 .art-drift{animation-name:art-brain-float;animation-duration:6.4s}
+.art-motion.art-0 .art-highlight{animation-duration:5.8s}
+.art-motion.art-1 .art-drift{animation-name:art-stack-breathe;animation-duration:7.1s}
+.art-motion .art-layer-light{position:absolute;display:block;left:12%;width:76%;height:14%;background:linear-gradient(170deg,transparent,#9dd9ffb0,transparent);animation:art-layer-breathe 6.6s ease-in-out infinite paused}
+.art-motion.art-2 .art-drift{animation-name:art-cube-poise;animation-duration:7.8s}
+.art-motion.art-2 .art-highlight{animation-duration:7.4s}
+.art-motion.art-3 .art-drift{animation-name:art-coins-float;animation-duration:7.4s}
+.art-motion.art-3 .art-shimmer{animation-duration:8s}
+.art-motion.art-4 .art-drift{animation-name:art-agent-float;animation-duration:6.9s}
+.art-motion .art-orbit{position:absolute;display:block;inset:18%;pointer-events:none;transform:rotate(24deg) scaleY(.55);opacity:.45}
+.art-motion .art-orbit-1{inset:13% 22%;transform:rotate(100deg) scaleY(.62);opacity:.3}
+.art-motion .art-traveller{position:absolute;display:block;inset:0;animation:art-orbit-light 7.7s linear infinite paused}
+.art-motion .art-orbit-1 .art-traveller{animation-direction:reverse;animation-duration:6.3s}
+.art-motion .art-traveller:before{content:'';position:absolute;top:50%;left:0;width:3px;height:3px;border-radius:50%;background:#8dd9ff;box-shadow:0 0 5px #52aaff}
+.art-motion.art-5 .art-drift{animation-name:art-crystal-poise;animation-duration:7.2s}
+.art-motion.art-5 .art-shimmer{animation-duration:6.8s}
+.art-motion.art-6 .art-drift{animation-name:art-phone-poise;animation-duration:7.6s}
+.art-motion.art-7 .art-drift{animation-name:art-laptop-poise;animation-duration:8s}
+.art-motion[data-art-running=true] .art-drift,.art-motion[data-art-running=true] .art-highlight,.art-motion[data-art-running=true] .art-shimmer,.art-motion[data-art-running=true] .art-layer-light,.art-motion[data-art-running=true] .art-traveller{animation-play-state:running}
+@keyframes art-brain-float{0%,100%{transform:translateY(2px) rotate(-.35deg)}50%{transform:translateY(-2px) rotate(.35deg)}}
+@keyframes art-stack-breathe{0%,100%{transform:perspective(650px) translateY(1px) rotateX(-.6deg)}50%{transform:perspective(650px) translateY(-2px) rotateX(.6deg)}}
+@keyframes art-cube-poise{0%,100%{transform:translateY(1px) rotate(-.9deg)}50%{transform:translateY(-1px) rotate(.9deg)}}
+@keyframes art-coins-float{0%,100%{transform:translateY(2px) rotate(.25deg)}50%{transform:translateY(-2px) rotate(-.25deg)}}
+@keyframes art-agent-float{0%,100%{transform:translateY(1px)}50%{transform:translateY(-1.5px)}}
+@keyframes art-crystal-poise{0%,100%{transform:translateY(1px) rotate(-1.1deg)}50%{transform:translateY(-2px) rotate(1.1deg)}}
+@keyframes art-phone-poise{0%,100%{transform:perspective(650px) rotateY(-.7deg) rotateZ(-.3deg)}50%{transform:perspective(650px) translateY(-2px) rotateY(.7deg) rotateZ(.3deg)}}
+@keyframes art-laptop-poise{0%,100%{transform:perspective(650px) rotateX(.5deg)}50%{transform:perspective(650px) translateY(-1px) rotateX(-.5deg)}}
+@keyframes art-light-breathe{0%,100%{opacity:.07}50%{opacity:.2}}
+@keyframes art-reflection{0%,18%{transform:translateX(-65%);opacity:0}45%,55%{opacity:.5}82%,100%{transform:translateX(65%);opacity:0}}
+@keyframes art-layer-breathe{0%,100%{transform:translateY(1px);opacity:.15}50%{transform:translateY(-1px);opacity:.65}}
+@keyframes art-orbit-light{to{transform:rotate(360deg)}}
+html[data-theme=light] .art-motion .art-shimmer{background:linear-gradient(112deg,transparent 30%,#e1f3ffb0 48%,transparent 65%)}
+@media(pointer:coarse){.art-motion>.art-glow{opacity:.12}.art-motion .art-highlight{animation:none;opacity:.1}.art-motion .art-layer-light{animation:none;opacity:.25}}
+html[data-art-motion=reduced] .art-motion .art-drift,html[data-art-motion=reduced] .art-motion .art-highlight,html[data-art-motion=reduced] .art-motion .art-shimmer,html[data-art-motion=reduced] .art-motion .art-layer-light,html[data-art-motion=reduced] .art-motion .art-traveller{animation:none;transform:none}
+html[data-art-motion=reduced] .art-motion .art-tilt{transform:none!important;transition:none}
+html[data-art-motion=reduced] .art-motion .art-highlight,html[data-art-motion=reduced] .art-motion .art-orbit{opacity:0}
+@media(prefers-reduced-motion:reduce){.art-motion .art-drift,.art-motion .art-highlight,.art-motion .art-shimmer,.art-motion .art-layer-light,.art-motion .art-traveller{animation:none!important;transform:none}.art-motion .art-tilt{transform:none!important;transition:none}.art-motion .art-highlight,.art-motion .art-orbit{opacity:0}}
+@media(pointer:coarse){#page .art-motion{filter:none!important}}
