@@ -1,0 +1,10 @@
+{
+  "dishes": [{
+    "name": "Фильтр-кофе, 250 мл", "price": 180, "packaging": 12,
+    "ingredients": [{"name": "Зерно, г", "pack_price": 1500, "pack_qty": 1000, "used_qty": 16}]
+  }, {
+    "name": "Чай с вишней", "price": 210, "packaging": 0,
+    "ingredients": [{"name": "Чай, г", "pack_price": 350, "pack_qty": 100, "used_qty": 3},
+                    {"name":"Вишня, г", "pack_price": 240, "pack_qty": 400, "used_qty": 35}]
+  }]
+}
