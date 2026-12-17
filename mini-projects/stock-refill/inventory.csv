@@ -1,0 +1,4 @@
+sku,name,on_hand,reserved,incoming,daily_demand,lead_days,safety_units,pack_size
+CUP250,Стакан 250 мл,200,30,0,50,3,40,50
+NAPKIN,Салфетки,300,0,200,25,2,30,100
+LID250,Крышка 250 мл,40,10,0,20,2,10,50

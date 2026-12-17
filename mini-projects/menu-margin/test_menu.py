@@ -22,7 +22,7 @@ class MenuTests(unittest.TestCase):
         self.assertEqual(price_menu(d)[0]['contribution'], '-35.00')
 
     def test_bad_values(self):
-        for key,val in [('pack_qty',0),('used_qty',True),('pack_price','NaN')]:
+        for key,val in [('pack_qty',0),('used_qty',True),('pack_price','NaN'),('used_qty','1e-300')]:
             with self.subTest(key=key):
                 d = copy.deepcopy(DATA)
                 d['dishes'][0]['ingredients'][0][key] = val

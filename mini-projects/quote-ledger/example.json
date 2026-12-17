@@ -1,0 +1,9 @@
+{
+  "tasks": [
+    {"name": "Прототип каталога", "hours": 3.5, "rate": 1400},
+    {"name": "Вёрстка и передача", "hours": 6, "rate": 1600}
+  ],
+  "costs": 500,
+  "reserve_pct": 10,
+  "deposit_pct": 30
+}

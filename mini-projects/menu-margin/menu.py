@@ -2,7 +2,7 @@
 import argparse
 import json
 import sys
-from decimal import Decimal as D, InvalidOperation, ROUND_HALF_UP
+from decimal import Decimal as D, InvalidOperation, ROUND_HALF_UP, localcontext
 
 
 def number(value, name, *, positive=False):
@@ -12,7 +12,7 @@ def number(value, name, *, positive=False):
         n = D(str(value))
     except (ValueError, InvalidOperation):
         raise ValueError(f"{name}: ожидается число") from None
-    if not n.is_finite() or n < 0 or (positive and n == 0) or n > D('1e12'):
+    if not n.is_finite() or n < 0 or (positive and n == 0) or n > D('1e12') or (0 < n < D('0.000001')):
         raise ValueError(f"{name}: недопустимое значение")
     return n
 
@@ -22,6 +22,13 @@ def rounded(n):
 
 
 def price_menu(data):
+    with localcontext() as ctx:
+        # Keep ample headroom when a large package price is divided into small units.
+        ctx.prec = 80
+        return _price_menu(data)
+
+
+def _price_menu(data):
     if not isinstance(data, dict) or not isinstance(data.get('dishes'), list) or not data['dishes']:
         raise ValueError("Нужен непустой список dishes")
     results = []
@@ -43,9 +50,6 @@ def price_menu(data):
             unit_price = number(part.get('pack_price'), 'pack_price')
             pack = number(part.get('pack_qty'), 'pack_qty', positive=True)
             usage = number(part.get('used_qty'), 'used_qty', positive=True)
-            # Ignore pathological exponents rather than over/underflowing Decimal.
-            if pack < D('0.000001') or usage < D('0.000001'):
-                raise ValueError("Количество должно быть не меньше 0.000001")
             cost += (usage / pack) * unit_price
         difference = price - cost - packaging
         results.append({'dish': name, 'ingredients': rounded(cost), 'packaging': rounded(packaging),

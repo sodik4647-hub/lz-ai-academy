@@ -1,0 +1,13 @@
+{
+  "openapi": "3.1.0",
+  "info": {"title": "Демо-каталог", "version": "1.0"},
+  "paths": {
+    "/items": {
+      "get": {"operationId": "itemsList", "tags": ["catalog"], "summary": "Каталог товаров", "responses": {"200": {"description": "Список"}}},
+      "post": {"operationId": "itemsCreate", "tags": ["catalog", "staff"], "summary": "Добавить товар", "responses": {"201": {"description": "Создан"}}}
+    },
+    "/status": {
+      "get": {"operationId": "readStatus", "tags": ["service"], "summary": "Статус сервиса", "responses": {"200": {"description": "ОК"}}}
+    }
+  }
+}
